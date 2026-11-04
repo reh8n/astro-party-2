@@ -1,0 +1,25 @@
+/* The "use a phone as a controller" panel with the QR code: an overlay on both the classic game and the 3D cockpit. */
+.phone-overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(7,10,22,.82);padding:18px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:manipulation;font-family:var(--sans);color:#eaebf2}
+.phone-card{position:relative;width:min(640px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#15192f;border:2px solid #37407a;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:26px 28px 24px;text-align:left}
+.phone-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;border:2px solid #3a4280;background:#171c3f;color:#d9dcff;font:900 16px var(--display);cursor:pointer}
+.phone-eyebrow{display:block;font:800 13px var(--display);letter-spacing:2.5px;color:var(--lime)}
+.phone-body{display:flex;gap:26px;align-items:center;margin-top:10px}
+.phone-body:not(.with-qr){flex-direction:column;align-items:flex-start;gap:6px}
+.phone-qr{flex:none;width:min(240px,34vw,38dvh);aspect-ratio:1;background:#fff;border-radius:16px;padding:6px;box-shadow:0 0 0 4px #2c3366}
+.phone-qr svg{display:block;width:100%;height:100%}
+.phone-info{min-width:0;flex:1}
+.phone-body h2{font:900 34px/1 var(--display);letter-spacing:.5px;margin:0;color:#fff}
+.phone-note{margin:8px 0 0;color:#b8bcdb;font-size:14px;line-height:1.45}
+.phone-note code{font-family:var(--mono);background:#22274b;padding:2px 6px;border-radius:6px}
+.phone-code{margin-top:12px;font:900 46px/1 var(--mono);letter-spacing:9px;color:var(--lime);user-select:text;-webkit-user-select:text}
+.phone-url{margin-top:6px;font:500 12px var(--mono);color:#9196b9;word-break:break-all;user-select:text;-webkit-user-select:text}
+.phone-link{margin-top:8px;background:none;border:0;padding:4px 0;font:700 11px var(--mono);letter-spacing:.6px;color:#8fb2ff;text-decoration:underline;cursor:pointer}
+.phone-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.phone-button{font:800 17px var(--display);letter-spacing:1.5px;border:0;border-radius:14px;padding:11px 22px;background:var(--lime);color:#121527;box-shadow:0 5px 0 #5f8a26;cursor:pointer}
+.phone-button:active{transform:translateY(4px);box-shadow:0 1px 0 #5f8a26}
+.phone-button.ghost{background:transparent;color:#d9dcff;box-shadow:none;border:2px solid #3a4280}
+.phone-body:not(.with-qr) .phone-button{margin-top:14px}
+@media(max-width:560px){.phone-body.with-qr{flex-direction:column;align-items:flex-start}.phone-qr{width:min(220px,60vw)}.phone-code{font-size:36px;letter-spacing:6px}}
+/* The classic setup's "add phone" button (beside NEXT). */
+.phone-add{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:12px 16px;border:1px solid #37407a;background:#14172d;color:#d9dcff;font:600 10px var(--mono);letter-spacing:.9px;white-space:nowrap}
+@media(hover:hover){.phone-add:hover{background:#1c213f;border-color:#7178a4}}

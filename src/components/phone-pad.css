@@ -1,0 +1,49 @@
+/* The phone controller page (/pad): a full-screen landscape gamepad. Same navy palette and fonts as the games. */
+.pp{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(120% 90% at 50% 0,#171c3f 0,#0b0e1d 70%);color:#eaebf2;font-family:var(--sans);overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;--cell:min(calc((100dvh - 108px) / 3),92px)}
+.pp button{font:inherit;color:inherit;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:0;padding:0;margin:0}
+.pp-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;min-height:0}
+.pp-shoulders{display:flex;gap:8px}
+.pp-shoulders .pp-btn{width:clamp(74px,14vw,112px);height:clamp(46px,13dvh,58px);border-radius:14px 14px 10px 10px}
+.pp-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#171c3f;border:2px solid #3a4280;box-shadow:0 4px 0 #0a0d22;cursor:pointer;transition:transform .05s,background .05s}
+.pp-btn b{font:900 20px/1 var(--display);letter-spacing:1px;color:#e4e7ff}
+.pp-btn small{font:600 9px/1.1 var(--mono);letter-spacing:.4px;color:#9196b9;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-btn.on{background:var(--lime);border-color:#e9ffb8;transform:translateY(3px);box-shadow:0 1px 0 #0a0d22}
+.pp-btn.on b,.pp-btn.on small{color:#121527}
+.pp-btn.idle{opacity:.45}
+.pp-status{justify-self:center;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font:800 15px var(--display);letter-spacing:1.5px;color:#ffcf6b;background:rgba(255,207,107,.08);border:2px solid rgba(255,207,107,.4);border-radius:999px;padding:6px 14px;max-width:100%;text-align:center}
+.pp-status.ok{color:#9ce6a8;background:rgba(156,230,168,.08);border-color:rgba(156,230,168,.35)}
+.pp-status small{flex-basis:100%;font:600 9px var(--mono);letter-spacing:.6px;color:#9196b9}
+.pp-dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+
+.pp-body{display:grid;grid-template-columns:1fr minmax(0,.9fr) 1fr;gap:10px;min-height:0}
+/* Left stick: the whole left side is the touch area; the ring sits in the middle until a thumb lands, then moves under it. */
+.pp-stick{position:relative;display:flex;align-items:center;justify-content:center;border-radius:28px;background:rgba(255,255,255,.025);border:2px dashed #262c58;min-height:0}
+.pp-ring{position:relative;width:calc(var(--radius) * 2 + 26px);height:calc(var(--radius) * 2 + 26px);max-width:92%;border-radius:50%;border:3px solid #3a4280;background:radial-gradient(circle,#171c3f 0,#10132b 100%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pp-knob{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9ffb8 0,var(--lime) 60%,#7da83a 100%);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.pp-stick-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:700 10px var(--mono);letter-spacing:1px;color:#6c73a6;pointer-events:none}
+
+.pp-mid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:0}
+.pp-dpad{position:relative;display:grid;grid-template-columns:repeat(3,calc(var(--cell) * .66));grid-template-rows:repeat(3,calc(var(--cell) * .66));gap:0}
+.pp-dpad .pp-btn{border-radius:12px;font:900 20px/1 var(--display);color:#d9dcff}
+.pp-dpad .pp-up{grid-area:1/2}.pp-dpad .pp-left{grid-area:2/1}.pp-dpad .pp-right{grid-area:2/3}.pp-dpad .pp-down{grid-area:3/2}
+.pp-dpad small{grid-area:2/2;align-self:center;justify-self:center;font:600 8px var(--mono);letter-spacing:.4px;color:#6c73a6;text-align:center}
+.pp-pills{display:flex;gap:8px;width:100%;justify-content:center}
+.pp-pills .pp-btn{flex:1;max-width:116px;height:clamp(38px,11dvh,46px);border-radius:999px}
+.pp-pills .pp-btn b{font-size:13px;letter-spacing:1.2px}
+
+.pp-faces{position:relative;display:grid;grid-template-columns:repeat(3,var(--cell));grid-template-rows:repeat(3,var(--cell));justify-content:center;align-content:center;gap:0}
+.pp-faces .pp-btn{width:calc(var(--cell) * .92);height:calc(var(--cell) * .92);border-radius:50%;align-self:center;justify-self:center}
+.pp-faces .pp-btn b{font-size:clamp(24px,8dvh,34px)}
+.pp-faces .pp-triangle{grid-area:1/2;color:#7ee0b0}.pp-faces .pp-square{grid-area:2/1}.pp-faces .pp-circle{grid-area:2/3}.pp-faces .pp-cross{grid-area:3/2}
+.pp-faces .pp-triangle b{color:#7ee0b0}.pp-faces .pp-square b{color:#f2a1d8}.pp-faces .pp-circle b{color:#ff8a98}.pp-faces .pp-cross b{color:#8fb2ff}
+.pp-faces .pp-btn.on b{color:#121527}
+
+.pp-sheet{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,24,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:24px}
+.pp-card{max-width:440px;text-align:center}
+.pp-card h1,.pp-rotate h1{font:900 34px/1 var(--display);letter-spacing:1px;margin:0;color:#fff}
+.pp-card p,.pp-rotate p{margin:10px 0 0;color:#b8bcdb;font-size:14px;line-height:1.45}
+.pp-rotate{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#0b0e1d;padding:24px}
+.pp-rotate span{font-size:64px;color:var(--lime);line-height:1;animation:pp-turn 2.4s ease-in-out infinite}
+@keyframes pp-turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media(orientation:portrait){.pp-rotate{display:flex}}
+@media(max-height:340px){.pp-ring{max-height:96%}.pp-knob{width:52px;height:52px}}

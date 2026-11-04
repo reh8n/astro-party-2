@@ -1,0 +1,17 @@
+.home-run{min-height:100dvh;display:grid;place-items:center;padding:32px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+.home-run-card{width:min(100%,720px);background:#141936;border:2px solid #2f3872;border-radius:20px;box-shadow:0 10px 0 #05070f;padding:clamp(22px,5vw,44px)}
+.home-run-eyebrow{font:10px var(--mono);letter-spacing:1.9px;color:var(--lime)}
+.home-run h1{font:900 clamp(44px,8vw,72px)/.95 var(--display);letter-spacing:-.6px;margin:14px 0 16px}
+.home-run-lead{color:#b4b8d4;font-size:15px;line-height:1.7;margin:0 0 22px}
+.home-run-steps{margin:0 0 28px;padding:0;list-style:none;counter-reset:step;display:grid;gap:14px}
+.home-run-steps li{counter-increment:step;position:relative;padding:14px 16px 14px 56px;background:#191e3f;border:1px solid #2a3166;border-radius:14px;font-size:14px;line-height:1.65;color:#d6d8ea}
+.home-run-steps li:before{content:counter(step);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:8px;background:var(--lime);color:#121527;font:800 17px/26px var(--display);text-align:center}
+.home-run-steps a{color:var(--lime)}
+.home-run-steps code,.home-run-alt code{font:12px var(--mono);background:#0e1229;border:1px solid #2a3166;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.home-run-alt{display:inline-block;margin-top:6px;color:#9196b8;font-size:13px}
+.home-run-actions{display:flex;flex-wrap:wrap;gap:12px}
+.home-run-actions a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:14px;font:500 12px var(--mono);letter-spacing:1.2px;text-decoration:none}
+.home-run-primary{background:var(--lime);color:#121527;box-shadow:0 5px 0 #5f8a26}
+.home-run-primary:active{transform:translateY(4px);box-shadow:0 1px 0 #5f8a26}
+.home-run-secondary{border:1px solid #3a4384;color:#d6d8ea}
+@media(hover:hover){.home-run-secondary:hover{border-color:var(--lime);color:var(--lime)}}
