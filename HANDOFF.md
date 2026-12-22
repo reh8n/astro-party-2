@@ -2,6 +2,10 @@
 
 Updated: 4 October 2026. Workspace: `/Users/rehan/Desktop/Astroparty 2`. Not a Git repository.
 
+## Install docs and screenshots (22 December 2026)
+
+Branch `easy-install`, not pushed. Done: README leads with screenshots and separate install steps for people and AI agents; AGENTS.md has the agent steps; `docs/screenshots/` holds app screenshots; `scripts/party.mjs` starts Next through Node instead of the `.bin` shell script, so it can run on Windows (untested there). Next: merge to `main` and push. Verify: clone fresh, then follow AGENTS.md.
+
 ## Status
 
 Implemented and verified in Chrome and WebKit: an Astro Party–style opening (logo splash → pilots → arena → house rules), round-based matches with a race-to-the-flag scoreboard and overtime, two-button classic controls, Pilot Hunters and Ship Hunters modes, crews (shared ships), Classic/Tank/Scout ships, optional Bounty Hunter and Asteroid Rain twists, nine maps including six hazard maps, the original Astro Party powerups plus speed, proximity mines, a 90° double-tap dash, a toggling Reverse All, three-round ammo, a follow-the-action camera, and an Astro Party–style navy/chunky visual pass with corner overlay controls. Physical iPad hardware has still **not** been tested.

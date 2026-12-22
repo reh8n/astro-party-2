@@ -17,7 +17,7 @@ else console.log("  No network found. Connect this Mac to Wi-Fi and run again.")
 console.log(`  3D big screen (this Mac):  http://localhost:${PORT}/3d/screen`);
 console.log(`\n  Same Wi-Fi as this Mac. Share → Add to Home Screen for full screen.\n  Ctrl+C stops the servers.\n${line}\n`);
 
-const server = spawn("node_modules/.bin/next", ["start", "--hostname", "0.0.0.0", "--port", PORT], { stdio: "inherit" });
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0", "--port", PORT], { stdio: "inherit" });
 let stopping = false, game;
 // The 3D game server comes back by itself if it ever stops (players' pages reconnect on their own).
 const startGame = () => {

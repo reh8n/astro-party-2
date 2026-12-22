@@ -1,19 +1,72 @@
-# Astro Party 2 · V0
+# Astro Party 2
 
-A playable local multiplayer prototype for 2–4 people sharing an iPad or a keyboard, or up to six with PS4/PS5 or Xbox controllers, which can mix with keyboard and touch players. Built with Next.js, TypeScript, and Canvas. Art is original pixel-style placeholder art; no original Astro Party assets were provided.
+A local multiplayer space battle for you and your friends. Classic is a top-down game for up to six ships. 3D puts everyone in their own cockpit, on their own device, with your phone as the controller if you don't have one.
 
-## Play online
+![Chasing a rival through Tower City in 3D](docs/screenshots/3d-chase.jpg)
 
-**Classic Astro Party: https://reh8n.github.io/astro-party-2/** — plays right in the browser (iPad, keyboard, PS/Xbox controllers, computer players). On iPad, Share → Add to Home Screen makes it a full-screen app that also works offline.
+| | |
+| --- | --- |
+| ![Cockpit view next to a black hole](docs/screenshots/3d-cockpit.jpg) | ![The big screen shows the whole arena](docs/screenshots/3d-big-screen.jpg) |
+| ![Space Soccer](docs/screenshots/classic-soccer.jpg) | ![A phone as the controller](docs/screenshots/phone-controller.jpg) |
 
-3D mode and phone controllers need the game server, so the online copy explains how to run them at home (below). Every push to `main` rebuilds the site (`.github/workflows/pages.yml`, a static export with `PAGES_BASE_PATH=/astro-party-2`).
+## Which one do you want?
 
-## Run at home (3D and phone controllers)
+| | Classic | 3D and phone controllers |
+| --- | --- | --- |
+| Install | Nothing | A few minutes, on one computer |
+| Start | **[Play in your browser](https://reh8n.github.io/astro-party-2/)** | [Do it yourself](#install-it-yourself) or [let an AI agent do it](#install-it-with-an-ai-agent) |
 
-1. Install [Node.js](https://nodejs.org/) 22 or newer.
+Only the host computer installs anything. Everyone else opens a link on the same Wi-Fi.
+
+On iPad, Share → Add to Home Screen makes Classic a full-screen app that also works offline.
+
+## Install it yourself
+
+### Mac, no Terminal
+
+1. Install [Node.js](https://nodejs.org/) (version 22 or newer).
 2. [Download the game](https://github.com/reh8n/astro-party-2/archive/refs/heads/main.zip) and unzip it.
-3. Double-click **Start Astro Party.command** (Mac). The first time, macOS may block it: right-click → Open → Open. It installs the game on the first run, starts `npm run party` and opens the 3D big screen. Or in Terminal: `npm install`, then `npm run party`.
-4. Players on the same Wi-Fi open the addresses it prints (`/3d` for 3D, the plain address for classic).
+3. Double-click **Start Astro Party.command**. The first start installs the game, which takes a minute or two.
+4. The big screen opens in your browser. Players scan its QR code to join.
+
+If macOS blocks the file, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On macOS 14 or older, you can also right-click the file and choose **Open**.
+
+### Any computer, with a terminal
+
+You need [Node.js](https://nodejs.org/) 22 or newer and [Git](https://git-scm.com/).
+
+```sh
+git clone https://github.com/reh8n/astro-party-2.git
+cd astro-party-2
+npm install
+npm run party
+```
+
+Then open http://localhost:3000/3d/screen on that computer. Players open the `/3d` address it prints. Press Ctrl+C to stop.
+
+It is tested on a Mac. Linux and Windows should work with the same commands but haven't been tried.
+
+## Install it with an AI agent
+
+This needs an agent that can run commands on your computer, such as Claude Code, Codex CLI or Gemini CLI. A normal chat window can't start the game. Paste this:
+
+```text
+Install and run Astro Party 2 on this computer: https://github.com/reh8n/astro-party-2
+Follow "Install and run the game" in its AGENTS.md. Then open the big screen for me and tell me the link my friends should open.
+```
+
+Agents: the exact steps, checks and fixes are in [AGENTS.md](AGENTS.md).
+
+## If something goes wrong
+
+- **Friends can't open the link:** they must be on the same Wi-Fi as the host computer. Allow Node through the firewall if asked. Guest and office networks often block devices from seeing each other.
+- **Port 3000 is in use:** run `PORT=3100 npm run party` (Mac or Linux) and use 3100 in the addresses. Port 3001 must be free too.
+- **The game stops:** keep the host computer awake and its window open.
+- **A controller isn't seen:** use Chrome or Safari, not Firefox, and press a button on it.
+
+## Hosting note
+
+Every push to `main` rebuilds the online copy of Classic (`.github/workflows/pages.yml`, a static export with `PAGES_BASE_PATH=/astro-party-2`). 3D and phone controllers need the game server, so the online copy explains how to run them at home.
 
 ## Run (development)
 

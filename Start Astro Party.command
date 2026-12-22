@@ -1,6 +1,6 @@
 #!/bin/bash
 # Double-click to play Astro Party 2 at home: classic, 3D (everyone on their own device) and phone controllers.
-# The first time, macOS may block it: right-click this file, choose Open, then Open again.
+# If macOS blocks it the first time: System Settings, Privacy & Security, Open Anyway.
 cd "$(dirname "$0")" || exit 1
 
 if ! command -v node >/dev/null 2>&1; then
